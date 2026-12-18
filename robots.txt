@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cotufagames.github.io/sitemap.xml

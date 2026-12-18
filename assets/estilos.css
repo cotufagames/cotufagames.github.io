@@ -1,0 +1,180 @@
+/* CotufaGames · estilos del sitio. Móvil primero, sin JavaScript, sin dependencias.
+   Colores: cotufagames-kit/05-componentes/html/tokens.css (generado por 03-tokens/scripts/generar_tokens.py). Si cambian allí, se cambian aquí.
+   Tema: solo oscuro («los juegos viven en oscuro»; el logo oscuro es la versión principal del kit).
+   Reglas del kit que se aplican aquí:
+   - Violeta arcade #6B3FD4 nunca como texto ni borde fino sobre noche (2,84:1). Texto violeta sobre noche = #D6BAFF.
+   - Mantequilla y menta: siempre con texto noche encima. Naranja solo como guiño (logo, chispa), nunca en texto.
+   - Jersey 10 a 24 px o más y nunca en párrafos. Esquinas escalonadas de 4 px y sombras duras sin difuminado.
+   - Pixel art a escala entera con image-rendering: pixelated. */
+
+@font-face { font-family: "Jersey 10"; font-weight: 400; font-display: swap; src: url("fonts/jersey10.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter_regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter_semibold.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  /* Marca */
+  --noche: #17122A;
+  --violeta: #6B3FD4;
+  --crema: #FFF8EC;
+  --mantequilla: #FFC83D;
+  --menta: #2EC4B6;
+  --carbon: #0D0A17;
+  --ciruela: #2E2450;
+  --lavanda: #A68CF2;
+  /* Roles del tema oscuro (Material 3 del kit) */
+  --primary: #D6BAFF;
+  --on-surface: #FFF8EC;
+  --on-surface-variant: #CDC2DB;
+  --container-low: #1F182B;
+  --container: #241C2F;
+  --container-high: #2E263A;
+  --outline: #978CA4;
+  --outline-variant: #4C4358;
+  --f-display: "Jersey 10", ui-monospace, monospace;
+  --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Esquinas escalonadas (esquinas.css del kit) */
+  --px1: polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px);
+  --px2: polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),0 8px,4px 8px,4px 4px,8px 4px);
+  --px3: polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 4px,calc(100% - 8px) 4px,calc(100% - 8px) 8px,calc(100% - 4px) 8px,calc(100% - 4px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 4px) calc(100% - 12px),calc(100% - 4px) calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) calc(100% - 4px),calc(100% - 12px) calc(100% - 4px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 4px),8px calc(100% - 4px),8px calc(100% - 8px),4px calc(100% - 8px),4px calc(100% - 12px),0 calc(100% - 12px),0 12px,4px 12px,4px 8px,8px 8px,8px 4px,12px 4px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--noche); }
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--on-surface);
+  font: 400 1rem/1.6 var(--f-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+img { max-width: 100%; }
+.pix { image-rendering: pixelated; image-rendering: crisp-edges; display: block; flex: none; }
+@supports (image-rendering: pixelated) { .pix { image-rendering: pixelated; } }
+
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1; margin: 0 0 0.75rem; color: var(--on-surface); letter-spacing: 0; }
+h1 { font-size: 3rem; }           /* 48: displaySmall */
+h2 { font-size: 2.5rem; }         /* 40: headlineLarge */
+h3 { font-size: 1.875rem; line-height: 1.1; } /* 30: headlineSmall */
+@media (min-width: 48rem) { h1 { font-size: 4.5rem; } h2 { font-size: 3rem; } }
+p { margin: 0 0 1rem; }
+a { color: var(--primary); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--crema); outline-offset: 2px; box-shadow: 0 0 0 10px var(--noche); }
+
+.wrap { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 1.5rem; }
+@media (min-width: 40rem) { .wrap { padding-inline: 2rem; } }
+.prose { max-width: 42rem; }
+.suave { color: var(--on-surface-variant); }
+
+/* Saltar al contenido */
+.saltar { position: absolute; left: 0.5rem; top: -5rem; background: var(--mantequilla); color: var(--noche);
+  padding: 0.75rem 1rem; z-index: 10; font-weight: 600; clip-path: var(--px1); }
+.saltar:focus { top: 0.5rem; }
+
+/* Cabecera: logo oscuro a escala entera (2 en móvil, 3 en escritorio) con la línea «de cotufapps» debajo, a la derecha. */
+.cabecera { background: var(--noche); border-bottom: 4px solid var(--carbon); }
+.cabecera .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-block: 1rem; }
+.logo { display: inline-flex; flex-direction: column; align-items: flex-end; margin-right: auto; text-decoration: none; }
+.logo .marca { width: 130px; height: 40px; }
+/* Separación de 2 pa entre logo y respaldo (1 pa ya viene de margen en el fichero) y respaldo alineado con el borde del logotipo. */
+.logo .respaldo { width: 43px; height: 12px; margin: 2px 2px 0 0; } /* la «a» de cotufapps mide unos 2 pa; 12 px es el mínimo del kit */
+@media (min-width: 48rem) {
+  .logo .marca { width: 195px; height: 60px; }
+  .logo .respaldo { width: 61px; height: 17px; margin: 3px 3px 0 0; }
+}
+.nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 3rem; padding-inline: 0.25rem; color: var(--on-surface); text-decoration: none; font-weight: 600; }
+.nav a:hover { color: var(--primary); text-decoration: underline; }
+
+/* Botones: cara escalonada (2 peldaños) y sombra dura de 4 px que desaparece al pulsar. */
+.boton { display: inline-block; text-decoration: none; filter: drop-shadow(0 4px 0 var(--carbon)); }
+.boton .cara { display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.5rem; padding: 0 1.75rem;
+  clip-path: var(--px2); background: var(--mantequilla); color: var(--noche); font: 400 1.75rem/1 var(--f-display); }
+.boton.jugar .cara { min-height: 4rem; font-size: 2rem; }
+.boton.violeta .cara { background: var(--violeta); color: var(--crema); }
+.boton:active { transform: translateY(4px); filter: none; }
+.boton:focus-visible { outline: none; box-shadow: none; }
+.boton:focus-visible .cara { box-shadow: inset 0 0 0 4px var(--crema), inset 0 0 0 8px var(--noche); }
+
+/* Portada */
+.hero .wrap { display: grid; gap: 2rem; padding-block: 2.5rem 3.5rem; align-items: center; }
+.hero .lema { font: 400 1.75rem/1 var(--f-display); color: var(--mantequilla); margin-bottom: 1rem; display: flex; gap: 0.75rem; align-items: center; }
+.hero .lema .pix { width: 21px; height: 21px; } /* 7 pa x 3 */
+.hero .entradilla { font-size: 1.125rem; color: var(--on-surface-variant); max-width: 36rem; }
+.hero .acciones { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+/* Escena: 64 x 48 pa. Escala 5 en móvil (320 px), 7 en escritorio (448 px). */
+.hero .escena { width: 320px; height: 240px; justify-self: center; }
+@media (max-width: 22rem) { .hero .escena { width: 256px; height: 192px; } }
+@media (min-width: 56rem) {
+  .hero .wrap { grid-template-columns: 1fr auto; padding-block: 4.5rem 5rem; gap: 3rem; }
+  .hero .escena { width: 448px; height: 336px; }
+}
+
+.seccion { padding-block: 3.5rem; }
+@media (min-width: 48rem) { .seccion { padding-block: 5rem; } }
+.antetitulo { font: 600 0.875rem/1.4 var(--f-texto); color: var(--primary); margin-bottom: 0.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* La promesa: banda violeta arcade (crema encima, 6,05:1) con tarjetas noche */
+.banda { background: var(--violeta); color: var(--crema); border-block: 4px solid var(--carbon); }
+.banda h2, .banda .antetitulo { color: var(--crema); }
+.banda .prose p { color: var(--crema); }
+.banda a { color: var(--crema); }
+.rejilla { display: grid; gap: 1.5rem; margin-top: 2rem; }
+/* Cinco tarjetas: 2 columnas (la última a lo ancho) y, en escritorio, 3 arriba y 2 abajo. */
+@media (min-width: 40rem) { .rejilla { grid-template-columns: 1fr 1fr; } .rejilla > :last-child { grid-column: span 2; } }
+@media (min-width: 64rem) {
+  .rejilla { grid-template-columns: repeat(6, 1fr); }
+  .rejilla > * { grid-column: span 2; }
+  .rejilla > :nth-child(n+4) { grid-column: span 3; }
+}
+.tarjeta { filter: drop-shadow(0 4px 0 var(--carbon)); }
+.tarjeta > div { clip-path: var(--px2); background: var(--noche); color: var(--on-surface); padding: 1.5rem; height: 100%; }
+.tarjeta h3 { margin: 1rem 0 0.5rem; }
+.tarjeta p { color: var(--on-surface-variant); margin: 0; }
+/* Iconos de 7 pa a escala 4; el trofeo (5 pa) también a escala 4. */
+.tarjeta .pix { width: 28px; height: 28px; }
+.tarjeta .pix.p5 { width: 20px; height: 20px; margin-block: 4px; }
+.tarjeta .pix.alto8 { width: 28px; height: 32px; margin-top: -4px; }
+
+/* Dónde hay anuncios */
+.dos-columnas { display: grid; gap: 1.5rem; margin-top: 2rem; }
+@media (min-width: 48rem) { .dos-columnas { grid-template-columns: 1fr 1fr; } }
+.caja { filter: drop-shadow(0 4px 0 var(--carbon)); }
+.caja > div { clip-path: var(--px2); background: var(--container); padding: 1.5rem; height: 100%; }
+.caja h3 { margin-bottom: 1rem; }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.lista li { padding-left: 1.75rem; position: relative; }
+.lista li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 12px; height: 12px; background: var(--menta); }
+.lista.no li::before { background: transparent; border: 4px solid var(--outline); }
+
+/* Juegos: todavía no hay ninguno publicado */
+.hueco { margin-top: 2rem; max-width: 42rem; filter: drop-shadow(0 4px 0 var(--carbon)); }
+.hueco > div { clip-path: var(--px3); background: var(--container-low); padding: 1.5rem; border: 4px dashed var(--outline); }
+.hueco p:last-child { margin-bottom: 0; }
+.etiqueta { display: inline-block; font: 400 1.5rem/1 var(--f-display); padding: 0.25rem 0.75rem; clip-path: var(--px1);
+  background: var(--menta); color: var(--noche); margin-bottom: 1rem; }
+
+.seccion.nombre { border-top: 4px solid var(--carbon); background: var(--container-low); }
+.nombre .cotufa { width: 45px; height: 39px; margin-bottom: 1rem; }
+
+.pagina-simple { padding-block: 3rem 4rem; }
+.pagina-simple .cotufa { width: 60px; height: 52px; margin-bottom: 1.5rem; }
+
+/* Pie */
+.pie { background: var(--carbon); }
+.pie .wrap { padding-block: 2.5rem; display: grid; gap: 1.5rem; }
+@media (min-width: 40rem) { .pie .wrap { grid-template-columns: 1.4fr 1fr 1fr; } }
+.pie h2 { font: 600 0.9375rem/1.2 var(--f-texto); margin-bottom: 0.5rem; color: var(--on-surface-variant); }
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.pie .marca { font: 400 1.75rem/1 var(--f-display); margin: 0 0 0.5rem; }
+.pie .sello { font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0; }
+.pie .licencias { font-size: 0.875rem; color: var(--on-surface-variant); }
+.pie a { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { .cabecera, .pie, .saltar { display: none; } body, .banda { background: #fff; color: #000; } }
